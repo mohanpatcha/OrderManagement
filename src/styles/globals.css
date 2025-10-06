@@ -1,0 +1,552 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  --background: #ffffff;
+  --foreground: oklch(0.145 0 0);
+  --card: #ffffff;
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: #64B230;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.95 0.0058 264.53);
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 1.25rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: #64B230;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: #64B230;
+  --primary-foreground: #ffffff;
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: #64B230;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Utility classes for text truncation */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Red asterisk utility class for mandatory fields */
+.required-asterisk {
+  color: #ef4444;
+  font-weight: 600;
+  margin-left: 2px;
+}
+
+/* Proper screen reader only class that works with Radix UI */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Hide Add Manifest button - using attribute selector for React onclick */
+button[data-manifest-button="true"] {
+  display: none !important;
+}
+
+/* Dialog and popup window styling - Updated to match Figma design */
+@layer components {
+  /* Main dialog content styling - remove all default padding and borders */
+  [data-radix-dialog-content] {
+    @apply bg-white overflow-hidden shadow-lg border-0;
+    padding: 0 !important;
+    margin: 0 !important;
+    /* Apply rounded corners to entire dialog */
+    border-radius: 1rem;
+  }
+
+  /* AGGRESSIVE HIDING OF BUILT-IN CLOSE BUTTON - Multiple targeting methods */
+  
+  /* Target the specific built-in close button by class patterns */
+  [data-radix-dialog-content] button[class*="absolute"][class*="top-4"][class*="right-4"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Target any button with rounded styling in dialog */
+  [data-radix-dialog-content] button[class*="rounded-"]:not(.popup-close-button):not(.popup-button-outline):not(.popup-button-filled) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Target buttons with ring styles (focus rings) */
+  [data-radix-dialog-content] button[class*="ring-"]:not(.popup-close-button):not(.popup-button-outline):not(.popup-button-filled) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Target buttons with opacity styles */
+  [data-radix-dialog-content] button[class*="opacity-"]:not(.popup-close-button):not(.popup-button-outline):not(.popup-button-filled) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Target buttons that contain SVG elements (close icons) */
+  [data-radix-dialog-content] button:has(svg):not(.popup-close-button):not(.popup-button-outline):not(.popup-button-filled) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Target any direct child button of dialog content that's not our custom one */
+  [data-radix-dialog-content] > button:not(.popup-close-button):not(.popup-button-outline):not(.popup-button-filled) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Hide all X icons except our custom one */
+  [data-radix-dialog-content] svg:not(.popup-close-button svg) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  /* Specifically target Lucide X icons */
+  [data-radix-dialog-content] .lucide-x:not(.popup-close-button .lucide-x) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+  }
+
+  /* Target buttons with data-radix-dialog-close attribute */
+  [data-radix-dialog-content] button[data-radix-dialog-close]:not(.popup-close-button) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Additional data-slot targeting */
+  [data-slot="dialog-content"] > button:not(.popup-close-button):not(.popup-button-outline):not(.popup-button-filled) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .popup-header {
+    @apply bg-[#64B230] h-[53px] px-[18px] flex items-center justify-between relative;
+    /* Apply rounded corners only to top */
+    border-radius: 1rem 1rem 0 0;
+    margin: 0 !important;
+    padding-top: 0 !important;
+    /* Ensure header extends to full width and sits flush at top */
+    width: 100%;
+    position: relative;
+    top: 0;
+    left: 0;
+  }
+  
+  .popup-header h3,
+  .popup-header h2, 
+  .popup-header h4,
+  .popup-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: normal;
+    color: #ffffff;
+    margin: 0;
+  }
+  
+  .popup-close-button {
+    @apply absolute right-[18px] top-[14px] w-6 h-6 bg-transparent border-0 p-0 cursor-pointer flex items-center justify-center;
+    z-index: 10;
+  }
+  
+  .popup-close-button svg {
+    @apply w-6 h-6;
+  }
+
+  .popup-close-button path {
+    fill: #ffffff !important;
+    stroke: none !important;
+  }
+  
+  .popup-button-container {
+    @apply flex items-center justify-center gap-6 pb-6;
+  }
+  
+  .popup-button-outline {
+    @apply h-[39px] w-[149px] rounded-[100px] border border-[#7fb553] bg-transparent cursor-pointer flex items-center justify-center px-6 py-2.5;
+  }
+  
+  .popup-button-outline span {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #65b230;
+    text-align: center;
+  }
+  
+  .popup-button-filled {
+    @apply h-[39px] w-[149px] rounded-[100px] bg-[#65b230] cursor-pointer flex items-center justify-center px-6 py-2.5;
+  }
+  
+  .popup-button-filled span {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #ffffff;
+    text-align: center;
+  }
+
+  /* Dialog wrapper to ensure proper rounded appearance */
+  .dialog-wrapper {
+    border-radius: 1rem;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Ensure no gaps at the top of dialog content */
+  .dialog-wrapper > * {
+    margin-top: 0 !important;
+  }
+
+  /* Ensure the first child (header) sits flush at top */
+  .dialog-wrapper > *:first-child {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    position: relative;
+    top: 0;
+  }
+
+  /* Hide DialogHeader that contains screen reader content */
+  .dialog-wrapper [data-radix-dialog-header] {
+    display: none !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Ensure popup header is the visual first element */
+  .dialog-wrapper .popup-header:first-of-type {
+    margin: 0 !important;
+    padding: 0 18px !important;
+    height: 53px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    border-radius: 1rem 1rem 0 0 !important;
+  }
+
+  /* Status indicator styling - use light black instead of green */
+  .status-indicator {
+    @apply bg-gray-800 text-white;
+  }
+  
+  .status-indicator.completed {
+    @apply bg-gray-700 text-white;
+  }
+  
+  .status-indicator.in-progress {
+    @apply bg-gray-600 text-white;
+  }
+  
+  .status-indicator.draft {
+    @apply bg-gray-500 text-white;
+  }
+  
+  .status-indicator.pending {
+    @apply bg-gray-700 text-white;
+  }
+
+  /* Large dialog styling for wide tables */
+  .dialog-wrapper.max-w-\[95vw\] {
+    width: 60vw !important;
+    max-width: 60vw !important;
+  }
+
+  /* Specific styling for Hold History dialog */
+  .dialog-wrapper.hold-history-dialog {
+    width: 60vw !important;
+    max-width: 60vw !important;
+    max-height: 80vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Hold History dialog content area */
+  .hold-history-content {
+    max-height: calc(80vh - 120px) !important; /* Account for header and footer */
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Enhanced horizontal scrolling for Hold History table */
+  .hold-history-table-container {
+    max-height: 456px !important;
+    overflow-y: hidden !important;
+    overflow-x: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: #64B230 #f1f1f1;
+  }
+
+  /* Native scrollbar styling for better visibility */
+  .hold-history-table-container::-webkit-scrollbar {
+    height: 16px; /* Larger horizontal scrollbar */
+  }
+
+  .hold-history-table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+  }
+
+  .hold-history-table-container::-webkit-scrollbar-thumb {
+    background: #64B230;
+    border-radius: 8px;
+    border: 2px solid #f1f1f1;
+  }
+
+  .hold-history-table-container::-webkit-scrollbar-thumb:hover {
+    background: #5a9e2a;
+  }
+
+  /* Enhanced scrollbar styling for both horizontal and vertical */
+  [data-radix-scroll-area-viewport] {
+    scrollbar-width: thin;
+    scrollbar-color: #64B230 #f1f1f1;
+  }
+
+  /* Horizontal scrollbar styling */
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar:horizontal {
+    height: 12px;
+  }
+
+  /* Vertical scrollbar styling */
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar:vertical {
+    width: 12px;
+  }
+
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar {
+    height: 12px;
+    width: 12px;
+  }
+
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 6px;
+  }
+
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb {
+    background: #64B230;
+    border-radius: 6px;
+  }
+
+  [data-radix-scroll-area-viewport]::-webkit-scrollbar-thumb:hover {
+    background: #5a9e2a;
+  }
+
+  /* Force horizontal scrollbar to always be visible, hide vertical */
+  [data-radix-scroll-area-scrollbar][data-orientation="horizontal"] {
+    height: 12px !important;
+    opacity: 1 !important;
+    display: flex !important;
+  }
+
+  [data-radix-scroll-area-scrollbar][data-orientation="vertical"] {
+    width: 0 !important;
+    opacity: 0 !important;
+    display: none !important;
+  }
+
+
+}

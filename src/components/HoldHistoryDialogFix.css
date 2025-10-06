@@ -1,0 +1,31 @@
+/* HoldHistoryDialogFix.css */
+
+/* Make dialog content solid and readable */
+.dialog-wrapper,
+.dialog-wrapper * {
+    background: #fff !important;
+    color: #222 !important;
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+/* Optionally, make overlay darker for contrast */
+[data-state="open"] .dialog-overlay,
+.dialog-overlay {
+    background: rgba(0, 0, 0, 0.4) !important;
+    opacity: 1 !important;
+}
+
+/* Add horizontal scroll and hide scrollbar for table container */
+.table-scroll-x {
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE 10+ */
+}
+
+.table-scroll-x::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari/Webkit */
+}
